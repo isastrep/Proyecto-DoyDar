@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoyDar | Publicar anuncio</title>
+    <meta name="description" content="Crea un anuncio de ayuda e intercambio">
+    <link rel="stylesheet" href="normalize.css">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://use.typekit.net/lgz1piq.css">
+</head>
+
+<body class="pagina-registro pagina-publicar-tablero">
+
+    <div>
+
+        <div id="header">
+            <header>
+                <h1><a href="index.html">Doy Dar</a></h1>
+                <img id="perfil_usuario" src="imagenes/inicio/perfil_usuario.avif" alt="Perfil del usuario">
+            </header>
+        </div>
+
+        <main>
+
+            <section class="bienvenida encabezado-publicar">
+                <a href="tablero.html" class="cerrar-filtros" aria-label="Volver al tablero">×</a>
+                <h3>Crea un anuncio</h3>
+            </section>
+
+            <section class="tarjeta-de-registro">
+
+                <input type="text" class="titulo-anuncio" placeholder="Título" aria-label="Título del anuncio">
+
+                <div id="publicar-anuncio">
+
+                    <div class="campo-anuncio campo-fotos">
+
+                        <h4>Fotos</h4>
+
+                        <label class="subir-fotos">
+                            <input type="file" name="fotos" accept="image/*" multiple aria-label="Seleccionar fotos">
+                            <span class="añadir-fotos" aria-hidden="true">+</span>
+                        </label>
+
+                    </div>
+
+                    <div class="campo-anuncio">
+
+                        <h4>Ofrezco</h4>
+
+                        <button type="button" class="desplegable-categorias" id="boton-ofrezco" popovertarget="categorias-ofrezco">
+                            Categorías
+                        </button>
+
+                        <div class="opciones-categorias" id="categorias-ofrezco" popover>
+
+                            <label><input type="checkbox" name="ofrezco" value="compania"> Compañía</label>
+                            <label><input type="checkbox" name="ofrezco" value="hogar"> Ayuda en el hogar</label>
+                            <label><input type="checkbox" name="ofrezco" value="recados"> Compras y recados</label>
+                            <label><input type="checkbox" name="ofrezco" value="aprendizaje"> Clases y aprendizaje</label>
+                            <label><input type="checkbox" name="ofrezco" value="tecnologia"> Ayuda tecnológica</label>
+                            <label><input type="checkbox" name="ofrezco" value="bricolaje"> Jardinería y bricolaje</label>
+                            <label><input type="checkbox" name="ofrezco" value="ocio"> Ocio y aficiones</label>
+                            <label><input type="checkbox" name="ofrezco" value="otros"> Otros intercambios</label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="campo-anuncio">
+
+                        <h4>Busco</h4>
+
+                        <button type="button" class="desplegable-categorias" id="boton-busco" popovertarget="categorias-busco">
+                            Categorías
+                        </button>
+
+                        <div class="opciones-categorias" id="categorias-busco" popover>
+
+                            <label><input type="checkbox" name="busco" value="compania"> Compañía</label>
+                            <label><input type="checkbox" name="busco" value="hogar"> Ayuda en el hogar</label>
+                            <label><input type="checkbox" name="busco" value="recados"> Compras y recados</label>
+                            <label><input type="checkbox" name="busco" value="aprendizaje"> Clases y aprendizaje</label>
+                            <label><input type="checkbox" name="busco" value="tecnologia"> Ayuda tecnológica</label>
+                            <label><input type="checkbox" name="busco" value="bricolaje"> Jardinería y bricolaje</label>
+                            <label><input type="checkbox" name="busco" value="ocio"> Ocio y aficiones</label>
+                            <label><input type="checkbox" name="busco" value="otros"> Otros intercambios</label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="campo-anuncio">
+
+                        <h4>Alojamiento</h4>
+
+                        <div class="opciones-filtros">
+                            <label><input type="radio" name="alojamiento" value="si"><span>Sí</span></label>
+                            <label><input type="radio" name="alojamiento" value="no"><span>No</span></label>
+                            <label><input type="radio" name="alojamiento" value="talvez"><span>Tal vez</span></label>
+                        </div>
+
+                    </div>
+
+                    <div class="contenedor-subir">
+                        <a href="tablero.html" class="buscar-filtros">Subir</a>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <nav>
+            <a href="explora-lista.html">Explora</a>
+            <a href="tablero.html" class="activo">Tablero</a>
+            <a href="#">Mensajes</a>
+        </nav>
+
+    </div>
+
+</body>
+
+</html>
