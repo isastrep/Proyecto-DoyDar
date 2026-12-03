@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoyDar | Perfil</title>
+    <meta name="description" content="Consulta el perfil de María, 70 años">
+    <link rel="stylesheet" href="normalize.css">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://use.typekit.net/lgz1piq.css">
+</head>
+<body class="pagina-perfil">
+
+    <div>
+       
+        <div id="header">
+
+            <header>
+                <h1><a href="index.html">Doy Dar</a></h1>
+                <img id="perfil_usuario" src="imagenes/inicio/perfil_usuario.avif" alt="Perfil del usuario">
+            </header>
+
+        </div>
+
+        <nav class="navegacion-explora-perfil">
+
+            <a href="explora-lista.html" class="volver-explora" onclick="if (history.length > 1) { history.back(); return false; }">
+                <span class="boton-flecha" aria-hidden="true">‹</span>
+                <span>Explora</span>
+            </a>
+
+        </nav>
+
+        <section>
+
+            <article class="tarjeta-persona-perfil">
+
+                    <div class="foto-persona-perfil">
+
+                        <img src="imagenes/explora/perfil_maria.jpg" alt="María">
+
+                        <p class="ubicacion">
+                            <img src="imagenes/explora/ubicacion.svg" alt="icono" height="15px" width="auto">
+                            Palma
+                        </p>
+
+                    </div>
+
+                <div class="informacion-persona-perfil">
+                    <h3>María, 70 años</h3>
+                    <p class="descripcion-persona-perfil">Vivo en Palma y busco compartir mi hogar a cambio de un poco de ayuda en el día a día.</p>
+                </div>
+
+            </article>
+
+            <div class="intercambio-perfil">
+                <p><strong>Ofrezco</strong></p>
+                <div class="opciones-filtros">
+                    <span>Alojamiento</span>
+                </div>
+                <p><strong>Busco</strong></p>
+                <div class="opciones-filtros">
+                    <span>Ayuda en el hogar</span>
+                    <span>Compras y recados</span>
+                </div>
+                <div class="contenedor-contactar">
+                    <button type="button" class="buscar-filtros">Contactar</button>
+                </div>
+            </div>
+
+        </section>
+
+        <nav>
+            <a href="explora-lista.html" class="activo">Explora</a>
+            <a href="tablero.html">Tablero</a>
+            <a href="mensajes.html">Mensajes</a>
+        </nav>
+
+    </div>
+    
+</body>
+</html>

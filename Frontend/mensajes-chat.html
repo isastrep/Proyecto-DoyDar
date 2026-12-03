@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoyDar | Mensajes con Pepa</title>
+    <meta name="description" content="Conversación con Pepa">
+    <link rel="stylesheet" href="normalize.css">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://use.typekit.net/lgz1piq.css">
+</head>
+
+<body class="pagina-chat">
+
+    <div id="header">
+
+        <header>
+            <h1><a href="index.html">Doy Dar</a></h1>
+            <img id="perfil_usuario"
+                 src="imagenes/inicio/perfil_usuario.avif"
+                 alt="Perfil del usuario">
+        </header>
+
+    </div>
+
+    <main class="pantalla-completa">
+
+        <div class="encabezado-chat">
+
+            <a href="mensajes.html" class="boton-flecha">‹</a>
+
+            <h3>Mensajes</h3>
+
+        </div>
+
+        <section class="perfil-chat">
+
+            <img class="foto-mensaje"
+                 src="imagenes/mensajes-inicio/perfil_pepa.avif"
+                 alt="Pepa">
+
+            <div class="informacion-chat">
+
+                <h4>Pepa</h4>
+                <p>Conectada a las 12:41</p>
+
+            </div>
+
+            <div class="llamadas-chat">
+
+                <button class="boton-llamada" aria-label="Videollamada">
+                    <img src="imagenes/mensajes-chat/videollamada.svg" alt="icono-videollamada">
+                </button>
+
+                <button class="boton-llamada" aria-label="Llamar">
+                    <img src="imagenes/mensajes-chat/llamada.svg" alt="icono-llamada">
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="conversacion">
+
+            <div class="mensaje-enviado">
+
+                <p>¡Hola, Pepa! ¿Cómo estás? Me encantaría que quedáramos algún día para cocinar juntas.</p>
+
+                <svg class="punta-enviado" viewBox="0 0 25 18" aria-hidden="true">
+                    <path d="M0 0 H18 Q19 9 23 16 Q24 19 20 17 Z"
+                          fill="#70232F"/>
+                </svg>
+
+            </div>
+
+            <div class="mensaje-recibido">
+
+                <p>¡Hola, cariño! Claro que sí, me hace mucha ilusión. Podemos preparar alguna de mis recetas favoritas.</p>
+
+                <svg class="punta-recibido" viewBox="0 0 25 18" aria-hidden="true">
+                    <path d="M25 0 H7 Q6 9 2 16 Q1 19 5 17 Z"
+                          fill="#F4E7E7"/>
+                </svg>
+
+            </div>
+
+            <div class="mensaje-enviado">
+
+                <p>¡Qué bien! Tengo muchas ganas de aprender. ¿Te viene bien este sábado?</p>
+
+                <svg class="punta-enviado" viewBox="0 0 25 18" aria-hidden="true">
+                    <path d="M0 0 H18 Q19 9 23 16 Q24 19 20 17 Z"
+                          fill="#70232F"/>
+                </svg>
+
+            </div>
+
+            <div class="mensaje-recibido">
+
+                <p>Perfecto, cielo. ¿Eres alérgica a algo, cariño?</p>
+
+                <svg class="punta-recibido" viewBox="0 0 25 18" aria-hidden="true">
+                    <path d="M25 0 H7 Q6 9 2 16 Q1 19 5 17 Z"
+                          fill="#F4E7E7"/>
+                </svg>
+
+            </div>
+
+        </section>
+
+        <div class="escribir-mensaje">
+
+            <input type="text"
+                   placeholder="Escribe algo"
+                   aria-label="Escribe un mensaje">
+
+            <button type="button" class="enviar-mensaje" aria-label="Enviar mensaje">
+                >
+            </button>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
