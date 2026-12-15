@@ -31,18 +31,48 @@
 
             <section class="tarjeta-de-registro">
 
-                <input type="text" class="titulo-anuncio" placeholder="Título" aria-label="Título del anuncio">
+                <form id="publicar-anuncio">
 
-                <div id="publicar-anuncio">
+                    <input type="text" class="titulo-anuncio" name="titulo" placeholder="Título del anuncio"
+                           aria-label="Título del anuncio" maxlength="100" required>
+
+                    <div class="campo-anuncio datos-persona-anuncio">
+
+                        <h4>Sobre ti</h4>
+
+                        <label class="campo-dato">
+                            Nombre y apellidos
+                            <input type="text" name="nombre" autocomplete="name" maxlength="100" required>
+                        </label>
+
+                        <label class="campo-dato">
+                            Edad
+                            <input type="number" name="edad" min="1" max="120" inputmode="numeric" required>
+                        </label>
+
+                        <label class="campo-dato">
+                            Ubicación
+                            <input type="text" name="ubicacion" autocomplete="address-level2" maxlength="100" required>
+                        </label>
+
+                        <label class="campo-dato">
+                            Cuéntanos un poco sobre el anuncio
+                            <textarea name="descripcion" rows="3" maxlength="600"
+                                      placeholder="Describe qué ofreces y qué estás buscando."></textarea>
+                        </label>
+
+                    </div>
 
                     <div class="campo-anuncio campo-fotos">
 
                         <h4>Fotos</h4>
 
                         <label class="subir-fotos">
-                            <input type="file" name="fotos" accept="image/*" multiple aria-label="Seleccionar fotos">
+                            <input type="file" id="fotos-anuncio" name="fotos" accept="image/*" multiple required
+                                   aria-label="Seleccionar una o varias fotos">
                             <span class="añadir-fotos" aria-hidden="true">+</span>
                         </label>
+                        <div id="previsualizacion-fotos" class="previsualizacion-fotos" aria-live="polite"></div>
 
                     </div>
 
@@ -105,10 +135,12 @@
                     </div>
 
                     <div class="contenedor-subir">
-                        <a href="tablero.html" class="buscar-filtros">Subir</a>
+                        <button type="submit" class="buscar-filtros">Publicar anuncio</button>
                     </div>
 
-                </div>
+                    <p id="estado-publicar-anuncio" class="estado-anuncio" role="status" aria-live="polite"></p>
+
+                </form>
 
             </section>
 
@@ -122,6 +154,7 @@
 
     </div>
 
+    <script src="app.js" defer></script>
 </body>
 
 </html>

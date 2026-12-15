@@ -31,38 +31,45 @@
 
         </nav>
 
-        <section>
+        <p id="estado-perfil-anuncio" class="estado-anuncio" role="status" aria-live="polite" hidden></p>
+
+        <section id="detalle-perfil-anuncio">
 
             <article class="tarjeta-persona-perfil">
 
                     <div class="foto-persona-perfil">
 
-                        <img src="imagenes/explora/perfil_maria.jpg" alt="María">
+                        <img id="foto-perfil-anuncio" src="imagenes/explora/perfil_maria.jpg" alt="María">
 
                         <p class="ubicacion">
                             <img src="imagenes/explora/ubicacion.svg" alt="icono" height="15px" width="auto">
-                            Palma
+                            <span id="ubicacion-perfil-anuncio">Palma</span>
                         </p>
+
+                        <div id="galeria-fotos-anuncio" class="galeria-fotos-anuncio" hidden></div>
 
                     </div>
 
                 <div class="informacion-persona-perfil">
-                    <h3>María, 70 años</h3>
-                    <p class="descripcion-persona-perfil">Vivo en Palma y busco compartir mi hogar a cambio de un poco de ayuda en el día a día.</p>
+                    <h3 id="nombre-perfil-anuncio">María, 70 años</h3>
+                    <p id="titulo-perfil-anuncio" class="titulo-anuncio-perfil" hidden></p>
+                    <p id="descripcion-perfil-anuncio" class="descripcion-persona-perfil">Vivo en Palma y busco compartir mi hogar a cambio de un poco de ayuda en el día a día.</p>
                 </div>
 
             </article>
 
             <div class="intercambio-perfil">
                 <p><strong>Ofrezco</strong></p>
-                <div class="opciones-filtros">
+                <div id="ofrezco-perfil-anuncio" class="opciones-filtros">
                     <span>Alojamiento</span>
                 </div>
                 <p><strong>Busco</strong></p>
-                <div class="opciones-filtros">
+                <div id="busco-perfil-anuncio" class="opciones-filtros">
                     <span>Ayuda en el hogar</span>
                     <span>Compras y recados</span>
                 </div>
+                <p id="etiqueta-alojamiento-perfil-anuncio" hidden><strong>Alojamiento</strong></p>
+                <div id="alojamiento-perfil-anuncio" class="opciones-filtros" hidden></div>
                 <div class="contenedor-contactar">
                     <button type="button" class="buscar-filtros">Contactar</button>
                 </div>
@@ -78,5 +85,6 @@
 
     </div>
     
+    <script src="app.js" defer></script>
 </body>
 </html>

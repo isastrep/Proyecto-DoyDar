@@ -31,29 +31,39 @@
 
             <h2>¡Hola de <span class="palabra-destacada">nuevo</span>!</h2>
 
-            <div class="formulario-inicio-sesion">
+            <form class="formulario-inicio-sesion" id="formulario-inicio-sesion">
 
-                <input type="text"
-                       placeholder="Nombre">
+                <label for="usuario">Usuario</label>
+                <input id="usuario"
+                       name="usuario"
+                       type="text"
+                       placeholder="Tu usuario"
+                       autocomplete="username"
+                       required>
 
-                <input type="email"
-                       placeholder="Correo">
-
-                <input type="password"
-                       placeholder="Contraseña">
+                <label for="contrasena">Contraseña</label>
+                <input id="contrasena"
+                       name="contrasena"
+                       type="password"
+                       placeholder="Tu contraseña"
+                       autocomplete="current-password"
+                       required>
 
                 <p>¿Olvidaste tu contraseña?</p>
 
-            </div>
+                <button type="submit" id="iniciar-sesion">Iniciar sesión</button>
+                <p class="estado-inicio-sesion" id="estado-inicio-sesion" role="status" aria-live="polite"></p>
+                <a class="enlace-cuenta enlace-cuenta-accion" id="continuar-explora" href="explora-lista.html" hidden>Ir a Explora</a>
+
+            </form>
+
+            <p class="enlace-cuenta">¿No tienes cuenta? <a href="crear-cuenta.html">Crear cuenta</a></p>
 
         </section>
 
-        <a href="explora-lista.html" id="iniciar-sesion">
-            <p>Iniciar sesión</p>
-        </a>
-
     </main>
 
+    <script src="app.js" defer></script>
 </body>
 
 </html>

@@ -19,7 +19,9 @@
         <div id="header">
             <header>
                 <h1><a href="index.html">Doy Dar</a></h1>
-                <img id="perfil_usuario" src="imagenes/inicio/perfil_usuario.avif" alt="Perfil del usuario">
+                <a href="iniciar-sesion.html" aria-label="Iniciar sesión">
+                    <img id="perfil_usuario" src="imagenes/inicio/perfil_usuario.avif" alt="Iniciar sesión">
+                </a>
             </header>
         </div>
 
@@ -70,9 +72,9 @@
 
                 <p>Descubre cómo es el día a día de quienes ya forman parte de DoyDar</p>
 
-                <div class="carrusel-testimonios">
+                <div class="carrusel-testimonios" role="region" aria-label="Valoraciones de la comunidad" aria-roledescription="carrusel">
 
-                    <article>
+                    <article aria-roledescription="diapositiva" aria-label="1 de 4">
                         <img src="imagenes/inicio/perfil_mia.avif" alt="Mia">
                         <h4>Mia</h4>
                         <p>23 años</p>
@@ -81,7 +83,7 @@
                         </blockquote>
                     </article>
 
-                    <article>
+                    <article aria-roledescription="diapositiva" aria-label="2 de 4" hidden>
                         <img src="imagenes/inicio/perfil_miquel.avif" alt="Miquel">
                         <h4>Miquel</h4>
                         <p>78 años</p>
@@ -90,7 +92,7 @@
                         </blockquote>
                     </article>
 
-                    <article>
+                    <article aria-roledescription="diapositiva" aria-label="3 de 4" hidden>
                         <img src="imagenes/inicio/perfil_julio.avif" alt="Julio">
                         <h4>Julio</h4>
                         <p>81 años</p>
@@ -99,7 +101,7 @@
                         </blockquote>
                     </article>
 
-                    <article>
+                    <article aria-roledescription="diapositiva" aria-label="4 de 4" hidden>
                         <img src="imagenes/inicio/perfil_macarena.avif" alt="Macarena">
                         <h4>Macarena</h4>
                         <p>44 años</p>
@@ -108,6 +110,12 @@
                         </blockquote>
                     </article>
 
+                </div>
+
+                <div class="controles-testimonios" hidden>
+                    <button type="button" class="control-testimonios" data-direccion="-1" aria-label="Valoración anterior">‹</button>
+                    <p class="contador-testimonios" aria-live="polite">1 / 4</p>
+                    <button type="button" class="control-testimonios" data-direccion="1" aria-label="Siguiente valoración">›</button>
                 </div>
 
             </section>
@@ -151,5 +159,6 @@
 
     </div>
 
+    <script src="app.js" defer></script>
 </body>
 </html>
