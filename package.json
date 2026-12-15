@@ -1,0 +1,8 @@
+{
+  "name": "proyecto-doydar-root",
+  "version": "1.0.0",
+  "scripts": {
+    "install-backend": "cd backend && npm install",
+    "start": "npm --prefix backend start"
+  }
+}

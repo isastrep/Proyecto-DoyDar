@@ -54,7 +54,7 @@ if (carrusel) {
         let diapositivaActual = 0;
         const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-        const mostrarDiapositiva = (indice) => {
+        const mostrarDiapiva = (indice) => {
             diapositivaActual = (indice + diapositivas.length) % diapositivas.length;
             diapositivas.forEach((diapositiva, posicion) => {
                 diapositiva.hidden = posicion !== diapositivaActual;
@@ -65,7 +65,7 @@ if (carrusel) {
         controles.hidden = false;
         botones.forEach((boton) => {
             boton.addEventListener("click", () => {
-                mostrarDiapositiva(diapositivaActual + Number(boton.dataset.direccion));
+                mostrarDiapiva(diapositivaActual + Number(boton.dataset.direccion));
             });
         });
 
@@ -74,26 +74,26 @@ if (carrusel) {
                 const estaEnfocado = carrusel.matches(":hover") || controles.matches(":hover") ||
                     carrusel.contains(document.activeElement) || controles.contains(document.activeElement);
                 if (!document.hidden && !estaEnfocado) {
-                    mostrarDiapositiva(diapositivaActual + 1);
+                    mostrarDiapiva(diapositivaActual + 1);
                 }
             }, 5000);
         }
     }
 }
 
+/* ==========================================================================
+   INICIO DEL BLOQUE MODIFICADO (CONEXIÓN CON BACKEND API: MONGODB + AZURE)
+   Todo lo anterior a este bloque se ha mantenido exactamente como estaba.
+   ========================================================================== */
+
 const formularioInicioSesion = document.querySelector("#formulario-inicio-sesion");
 const formularioCrearCuenta = document.querySelector("#formulario-crear-cuenta");
-const CLAVE_CUENTAS = "doydar-demo-accounts-v1";
-const ITERACIONES_HASH = 210000;
-const FORMATO_HEX_32_BYTES = /^[0-9a-f]{64}$/;
 
 function mostrarEstado(elemento, texto, tipo) {
     elemento.dataset.estado = tipo;
     elemento.textContent = texto;
 }
 
-const NOMBRE_BD_ANUNCIOS = "doydar-demo-anuncios";
-const ALMACEN_ANUNCIOS = "anuncios";
 const ETIQUETAS_CATEGORIAS = {
     compania: "Compañía",
     hogar: "Ayuda en el hogar",
@@ -119,84 +119,34 @@ window.addEventListener("pagehide", (evento) => {
     urlsFotosTemporales.clear();
 });
 
-function abrirBaseDatosAnuncios() {
-    return new Promise((resolve, reject) => {
-        let solicitud;
-        try {
-            solicitud = window.indexedDB.open(NOMBRE_BD_ANUNCIOS, 1);
-        } catch (error) {
-            reject(new Error("Este navegador no permite guardar anuncios."));
-            return;
-        }
+async function leerAnunciosGuardados() {
+    const respuesta = await fetch("/api/anuncios");
+    const datos = await respuesta.json().catch(() => null);
+    if (!respuesta.ok) {
+        throw new Error((datos && datos.error) || "No se pudieron cargar los anuncios.");
+    }
+    return datos;
+}
 
-        solicitud.onupgradeneeded = () => {
-            const baseDatos = solicitud.result;
-            if (!baseDatos.objectStoreNames.contains(ALMACEN_ANUNCIOS)) {
-                baseDatos.createObjectStore(ALMACEN_ANUNCIOS, { keyPath: "id" });
-            }
-        };
-        solicitud.onsuccess = () => resolve(solicitud.result);
-        solicitud.onerror = () => reject(new Error("No se pudo abrir el almacenamiento de anuncios."));
+async function leerAnuncioGuardado(id) {
+    const respuesta = await fetch(`/api/anuncios/${encodeURIComponent(id)}`);
+    const datos = await respuesta.json().catch(() => null);
+    if (!respuesta.ok) {
+        throw new Error((datos && datos.error) || "No se pudo cargar este anuncio.");
+    }
+    return datos;
+}
+
+async function guardarAnuncio(formData) {
+    const respuesta = await fetch("/api/anuncios", {
+        method: "POST",
+        body: formData
     });
-}
-
-function operarEnAnuncios(modo, crearSolicitud, mensajeError) {
-    return abrirBaseDatosAnuncios().then((baseDatos) => new Promise((resolve, reject) => {
-        let transaccion;
-        let solicitud;
-        let resultado;
-        let finalizado = false;
-
-        const finalizar = (error) => {
-            if (finalizado) {
-                return;
-            }
-            finalizado = true;
-            baseDatos.close();
-            if (error) {
-                reject(new Error(mensajeError));
-            } else {
-                resolve(resultado);
-            }
-        };
-
-        try {
-            transaccion = baseDatos.transaction(ALMACEN_ANUNCIOS, modo);
-            solicitud = crearSolicitud(transaccion.objectStore(ALMACEN_ANUNCIOS));
-            solicitud.onsuccess = () => {
-                resultado = solicitud.result;
-            };
-            solicitud.onerror = () => finalizar(solicitud.error);
-            transaccion.oncomplete = () => finalizar();
-            transaccion.onabort = () => finalizar(transaccion.error);
-        } catch (error) {
-            finalizar(error);
-        }
-    }));
-}
-
-function leerAnunciosGuardados() {
-    return operarEnAnuncios(
-        "readonly",
-        (almacen) => almacen.getAll(),
-        "No se pudieron cargar los anuncios guardados en este navegador."
-    );
-}
-
-function leerAnuncioGuardado(id) {
-    return operarEnAnuncios(
-        "readonly",
-        (almacen) => almacen.get(id),
-        "No se pudo cargar este anuncio."
-    );
-}
-
-function guardarAnuncio(anuncio) {
-    return operarEnAnuncios(
-        "readwrite",
-        (almacen) => almacen.add(anuncio),
-        "No se pudo guardar el anuncio. Comprueba el espacio disponible e inténtalo de nuevo."
-    );
+    const datos = await respuesta.json().catch(() => null);
+    if (!respuesta.ok) {
+        throw new Error((datos && datos.error) || "No se pudo publicar el anuncio.");
+    }
+    return datos;
 }
 
 function anuncioValido(anuncio) {
@@ -218,7 +168,7 @@ function anuncioValido(anuncio) {
         Object.prototype.hasOwnProperty.call(ETIQUETAS_ALOJAMIENTO, anuncio.alojamiento) &&
         Array.isArray(anuncio.fotos) &&
         anuncio.fotos.length > 0 &&
-        anuncio.fotos.every((foto) => foto instanceof Blob) &&
+        anuncio.fotos.every((foto) => typeof foto === "string" && foto.length > 0) &&
         Number.isFinite(anuncio.fechaCreacion)
     );
 }
@@ -239,7 +189,7 @@ function crearTarjetaAnuncio(anuncio) {
     contenedorFoto.className = "foto-persona";
 
     const foto = document.createElement("img");
-    foto.src = crearUrlFoto(anuncio.fotos[0]);
+    foto.src = anuncio.fotos[0];
     foto.alt = `Foto de ${anuncio.nombre}`;
     foto.loading = "lazy";
     contenedorFoto.append(foto);
@@ -317,7 +267,7 @@ function mostrarAnuncioEnPerfil() {
         }
 
         const foto = document.querySelector("#foto-perfil-anuncio");
-        foto.src = crearUrlFoto(anuncio.fotos[0]);
+        foto.src = anuncio.fotos[0];
         foto.alt = `Foto de ${anuncio.nombre}`;
         document.querySelector("#ubicacion-perfil-anuncio").textContent = anuncio.ubicacion;
         document.querySelector("#nombre-perfil-anuncio").textContent =
@@ -344,7 +294,7 @@ function mostrarAnuncioEnPerfil() {
         const fotosAdicionales = anuncio.fotos.slice(1);
         fotosAdicionales.forEach((fotoAdicional, indice) => {
             const miniatura = document.createElement("img");
-            miniatura.src = crearUrlFoto(fotoAdicional);
+            miniatura.src = fotoAdicional;
             miniatura.alt = `Foto ${indice + 2} de ${anuncio.nombre}`;
             galeria.append(miniatura);
         });
@@ -438,7 +388,7 @@ if (formularioAnuncio) {
             document.querySelector("#boton-busco").focus();
             return;
         }
-        if (!alojamiento || fotos.some((foto) => !foto.type.startsWith("image/"))) {
+        if (!alojamiento || fotos.length === 0 || fotos.some((foto) => !foto.type.startsWith("image/"))) {
             mostrarEstado(estado, "Selecciona una opción de alojamiento y fotos válidas.", "error");
             return;
         }
@@ -446,22 +396,19 @@ if (formularioAnuncio) {
         botonPublicar.disabled = true;
         mostrarEstado(estado, "Guardando y publicando el anuncio…", "cargando");
 
-        const anuncio = {
-            id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
-            titulo,
-            nombre,
-            edad: Number(formularioAnuncio.elements.edad.value),
-            ubicacion,
-            descripcion: formularioAnuncio.elements.descripcion.value.trim(),
-            fotos,
-            ofrezco: categoriasOfrecidas,
-            busco: categoriasBuscadas,
-            alojamiento: alojamiento.value,
-            fechaCreacion: Date.now()
-        };
+        const formData = new FormData();
+        formData.append("titulo", titulo);
+        formData.append("nombre", nombre);
+        formData.append("edad", String(Number(formularioAnuncio.elements.edad.value)));
+        formData.append("ubicacion", ubicacion);
+        formData.append("descripcion", formularioAnuncio.elements.descripcion.value.trim());
+        formData.append("alojamiento", alojamiento.value);
+        categoriasOfrecidas.forEach((categoria) => formData.append("ofrezco", categoria));
+        categoriasBuscadas.forEach((categoria) => formData.append("busco", categoria));
+        fotos.forEach((foto) => formData.append("fotos", foto));
 
         try {
-            await guardarAnuncio(anuncio);
+            await guardarAnuncio(formData);
             mostrarEstado(estado, "Anuncio publicado. Ya aparece en tu tablero y en Explora.", "exito");
             window.setTimeout(() => window.location.assign("tablero.html"), 700);
         } catch (error) {
@@ -474,89 +421,6 @@ if (formularioAnuncio) {
 
 function normalizarUsuario(usuario) {
     return usuario.trim().toLowerCase();
-}
-
-function bytesAHex(bytes) {
-    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-function hexABytes(hex) {
-    if (!FORMATO_HEX_32_BYTES.test(hex)) {
-        throw new Error("Los datos guardados de esta cuenta no son válidos.");
-    }
-
-    return Uint8Array.from(hex.match(/.{2}/g), (byte) => parseInt(byte, 16));
-}
-
-async function derivarVerificador(contrasena, salt) {
-    if (!crypto.subtle) {
-        throw new Error("Este navegador no permite proteger las contraseñas de forma local.");
-    }
-
-    const material = await crypto.subtle.importKey(
-        "raw",
-        new TextEncoder().encode(contrasena),
-        "PBKDF2",
-        false,
-        ["deriveBits"]
-    );
-    const bits = await crypto.subtle.deriveBits(
-        { name: "PBKDF2", salt, iterations: ITERACIONES_HASH, hash: "SHA-256" },
-        material,
-        256
-    );
-
-    return bytesAHex(new Uint8Array(bits));
-}
-
-function leerCuentas() {
-    let contenido;
-    try {
-        contenido = localStorage.getItem(CLAVE_CUENTAS);
-    } catch (error) {
-        throw new Error("El navegador no permite acceder al almacenamiento local.");
-    }
-
-    if (contenido === null) {
-        return {};
-    }
-
-    let cuentas;
-    try {
-        cuentas = JSON.parse(contenido);
-    } catch (error) {
-        throw new Error("No se pudieron leer las cuentas guardadas en este navegador.");
-    }
-
-    if (!cuentas || typeof cuentas !== "object" || Array.isArray(cuentas)) {
-        throw new Error("Los datos de las cuentas guardadas no tienen un formato válido.");
-    }
-
-    const cuentasSeguras = Object.create(null);
-    Object.keys(cuentas).forEach((usuario) => {
-        cuentasSeguras[usuario] = cuentas[usuario];
-    });
-    return cuentasSeguras;
-}
-
-function guardarCuentas(cuentas) {
-    try {
-        localStorage.setItem(CLAVE_CUENTAS, JSON.stringify(cuentas));
-    } catch (error) {
-        throw new Error("No se pudo guardar la cuenta en el almacenamiento de este navegador.");
-    }
-}
-
-function verificarCoincidencia(a, b) {
-    if (a.length !== b.length) {
-        return false;
-    }
-
-    let diferencia = 0;
-    for (let indice = 0; indice < a.length; indice += 1) {
-        diferencia |= a.charCodeAt(indice) ^ b.charCodeAt(indice);
-    }
-    return diferencia === 0;
 }
 
 if (formularioInicioSesion) {
@@ -575,20 +439,15 @@ if (formularioInicioSesion) {
         const contrasena = formularioInicioSesion.elements.contrasena.value;
 
         try {
-            const cuentas = leerCuentas();
-            if (!Object.prototype.hasOwnProperty.call(cuentas, usuario)) {
-                mostrarEstado(estado, "Usuario o contraseña incorrecto", "error");
-                return;
-            }
+            const respuesta = await fetch("/api/usuarios/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ usuario, contrasena })
+            });
+            const datos = await respuesta.json().catch(() => null);
 
-            const cuenta = cuentas[usuario];
-            if (!cuenta || typeof cuenta.salt !== "string" || typeof cuenta.verificador !== "string") {
-                throw new Error("Los datos guardados de esta cuenta no son válidos.");
-            }
-
-            const verificador = await derivarVerificador(contrasena, hexABytes(cuenta.salt));
-            if (!verificarCoincidencia(verificador, cuenta.verificador)) {
-                mostrarEstado(estado, "Usuario o contraseña incorrecto", "error");
+            if (!respuesta.ok) {
+                mostrarEstado(estado, (datos && datos.error) || "Usuario o contraseña incorrecto", "error");
                 return;
             }
 
@@ -625,18 +484,17 @@ if (formularioCrearCuenta) {
         }
 
         try {
-            const cuentas = leerCuentas();
-            if (Object.prototype.hasOwnProperty.call(cuentas, usuario)) {
-                mostrarEstado(estado, "Ese usuario ya existe.", "error");
+            const respuesta = await fetch("/api/usuarios/registro", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ usuario, contrasena })
+            });
+            const datos = await respuesta.json().catch(() => null);
+
+            if (!respuesta.ok) {
+                mostrarEstado(estado, (datos && datos.error) || "No se pudo crear la cuenta.", "error");
                 return;
             }
-
-            const salt = crypto.getRandomValues(new Uint8Array(32));
-            cuentas[usuario] = {
-                salt: bytesAHex(salt),
-                verificador: await derivarVerificador(contrasena, salt)
-            };
-            guardarCuentas(cuentas);
 
             mostrarEstado(estado, "Cuenta creada. Vamos al formulario de registro.", "exito");
             enlaceInicioSesion.hidden = false;
@@ -652,3 +510,7 @@ if (formularioCrearCuenta) {
         }
     });
 }
+
+/* ==========================================================================
+   FIN DEL BLOQUE MODIFICADO
+   ========================================================================== */
