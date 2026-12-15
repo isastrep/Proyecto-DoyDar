@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -18,9 +17,11 @@
 
         <header>
             <h1><a href="index.html">Doy Dar</a></h1>
-            <img id="perfil_usuario"
-                 src="imagenes/inicio/perfil_usuario.avif"
-                 alt="Perfil del usuario">
+            <a href="inicio-registro.html">
+                <img id="perfil_usuario"
+                     src="imagenes/icono/mayor/icono_perfil_mayor_miquel.avif"
+                     alt="Acceso a tu cuenta">
+            </a>
         </header>
 
     </div>
@@ -33,37 +34,49 @@
 
             <form class="formulario-inicio-sesion" id="formulario-inicio-sesion">
 
-                <label for="usuario">Usuario</label>
                 <input id="usuario"
                        name="usuario"
                        type="text"
-                       placeholder="Tu usuario"
+                       placeholder="Usuario"
                        autocomplete="username"
                        required>
 
-                <label for="contrasena">Contraseña</label>
                 <input id="contrasena"
                        name="contrasena"
                        type="password"
-                       placeholder="Tu contraseña"
+                       placeholder="Contraseña"
                        autocomplete="current-password"
                        required>
 
-                <p>¿Olvidaste tu contraseña?</p>
+                <p class="olvidar-contrasena">¿Olvidaste tu contraseña?</p>
 
-                <button type="submit" id="iniciar-sesion">Iniciar sesión</button>
-                <p class="estado-inicio-sesion" id="estado-inicio-sesion" role="status" aria-live="polite"></p>
-                <a class="enlace-cuenta enlace-cuenta-accion" id="continuar-explora" href="explora-lista.html" hidden>Ir a Explora</a>
+                <p class="estado-inicio-sesion"
+                   id="estado-inicio-sesion"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <a class="enlace-cuenta enlace-cuenta-accion"
+                   id="continuar-explora"
+                   href="explora-lista.html" hidden>Ir a Explora</a>
+
+                <div class="acciones-inicio-sesion">
+
+                    <p class="enlace-cuenta">
+                        ¿No tienes cuenta? <a href="crear-cuenta.html">Crear cuenta</a>
+                    </p>
+
+                    <button type="submit" id="iniciar-sesion">Iniciar sesión</button>
+
+                </div>
 
             </form>
-
-            <p class="enlace-cuenta">¿No tienes cuenta? <a href="crear-cuenta.html">Crear cuenta</a></p>
 
         </section>
 
     </main>
 
     <script src="app.js" defer></script>
+
 </body>
 
 </html>

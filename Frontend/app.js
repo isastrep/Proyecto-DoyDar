@@ -247,7 +247,7 @@ function crearTarjetaAnuncio(anuncio) {
     const ubicacion = document.createElement("p");
     ubicacion.className = "ubicacion";
     const iconoUbicacion = document.createElement("img");
-    iconoUbicacion.src = "imagenes/explora/ubicacion.svg";
+    iconoUbicacion.src = "imagenes/simbolo/ubicacion.avif";
     iconoUbicacion.alt = "";
     iconoUbicacion.setAttribute("aria-hidden", "true");
     const textoUbicacion = document.createTextNode(anuncio.ubicacion);

@@ -1,3 +1,4 @@
+
 /* AJUSTES GENERALES */
 
 html {
@@ -80,6 +81,7 @@ nav:not(.navegacion):not(.navegacion-explora-perfil) > a.activo {
 }
 
 @supports selector(nav:has(> a.activo)) {
+
     nav:not(.navegacion):not(.navegacion-explora-perfil):has(> a.activo) {
         isolation: isolate;
     }
@@ -188,6 +190,7 @@ header h1 a {
 }
 
 #perfil_usuario {
+    border-radius: 50%;
     position: fixed;
     right: 1.5em;
     height: 55px;
@@ -200,11 +203,19 @@ header h1 a {
 /* INICIO: HERO */
 
 .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    box-sizing: border-box;
+    /* Descontar el margen superior del body y mantener estable el primer pliegue al hacer scroll. */
+    min-height: calc(100vh - 1.5em);
+    min-height: calc(100svh - 1.5em);
     padding-top: 5.5em;
 }
 
 .hero h2 {
     font-size: 2rem;
+    font-size: min(2rem, 8.2vw, 4.2svh);
     margin-top: 0;
 }
 
@@ -215,18 +226,27 @@ header h1 a {
 .hero p {
     font-weight: 200;
     font-size: 1rem;
-    margin-bottom: 2.5em;
+    margin: 0 0 2.5em;
+}
+
+.hero picture {
+    grid-area: 3 / 1;
+    position: relative;
+    margin-inline: -1.5em;
 }
 
 .hero img {
-    width: 100vw;
-    position: relative;
-    margin-left: -1.5em;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
     display: block;
     opacity: 0.9;
 }
 
-#ayuda {
+.hero #ayuda {
     background-color: #9BB039;
     border-radius: 30px;
     width: 50%;
@@ -235,16 +255,119 @@ header h1 a {
     color: #F9F5F3;
     font-weight: 300;
     box-shadow: 0 2px 6px rgba(4, 50, 2, 0.5);
-    position: absolute;
-    top: 52%;
-    left: 0;
-    right: 0;
-    margin: 0 auto;
+    grid-area: 3 / 1;
+    align-self: start;
+    position: relative;
+    margin: 10% auto 0;
+    max-width: 18rem;
+    min-width: 10rem;
     cursor: pointer;
     border: none;
     display: block;
     text-decoration: none;
     box-sizing: border-box;
+}
+
+
+@media (max-width: 47.99rem) and (max-height: 45rem) {
+    .hero h2, .hero p {
+        margin-bottom: 1rem;
+    }
+
+    .hero #ayuda {
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 47.99rem) and (max-height: 40rem) {
+    .hero p {
+        max-width: 23rem;
+        margin-inline: auto;
+        text-wrap: balance;
+    }
+
+    .hero p br {
+        display: none;
+    }
+
+    .hero img {
+        object-position: center;
+    }
+}
+
+@media (min-width: 48rem), (orientation: landscape) and (max-height: 38rem) {
+    .hero {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        grid-template-rows: 1fr auto 1fr;
+        column-gap: 2rem;
+        max-width: 80rem;
+        margin-inline: auto;
+        padding-top: 6rem;
+    }
+
+    .hero h2 {
+        align-self: end;
+        font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+    }
+
+    .hero p {
+        margin-bottom: 1.5rem;
+    }
+
+    .hero picture {
+        grid-area: 1 / 2 / 4 / 3;
+        margin: 0;
+    }
+
+    .hero img {
+        border-radius: 1rem 1rem 0 0;
+        object-position: center;
+    }
+
+    .hero #ayuda {
+        margin: 0 auto;
+        width: 70%;
+    }
+}
+
+/* En horizontal con poca altura, dejar libre la barra inferior. */
+@media (orientation: landscape) and (max-height: 38rem) {
+    .hero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto 1fr;
+        column-gap: 1rem;
+        padding-top: 4.25rem;
+    }
+
+    .hero h2, .hero p {
+        text-wrap: balance;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero h2 br, .hero p br {
+        display: none;
+    }
+
+    .hero h2 {
+        margin-top: max(0px, 50svh - 10rem);
+        font-size: clamp(1.05rem, 5.4svh, 1.75rem);
+        line-height: 1.08;
+    }
+
+    .hero p {
+        font-size: clamp(0.82rem, 3.9svh, 1rem);
+        line-height: 1.12;
+    }
+
+    .hero #ayuda {
+        font-size: 1rem;
+        min-width: 0;
+        width: min(100%, 14rem);
+    }
+
+    .hero img {
+        object-position: center 80%;
+    }
 }
 
 
@@ -316,12 +439,23 @@ header h1 a {
 }
 
 .testimonios img {
+    display: block;
     width: 100px;
-    margin-top: 2em;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 2em auto 0;
 }
 
 
 /* CARRUSEL */
+
+.contenedor-testimonios {
+    position: relative;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding-bottom: 3em;
+}
 
 .carrusel-testimonios {
     width: 100%;
@@ -334,6 +468,7 @@ header h1 a {
 
 .carrusel-testimonios article {
     min-width: 0;
+    display: flow-root;
     animation: aparecer-testimonio 350ms ease;
 }
 
@@ -347,12 +482,19 @@ header h1 a {
     margin-top: 0;
 }
 
+
+/* FLECHAS LATERALES */
+
 .controles-testimonios {
+    position: absolute;
+    top: 3em;
+    left: 0;
+    right: 0;
+    height: 100px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1.25em;
-    margin: 0 auto 2em;
+    justify-content: space-between;
+    pointer-events: none;
 }
 
 .controles-testimonios[hidden] {
@@ -360,26 +502,36 @@ header h1 a {
 }
 
 .control-testimonios {
-    width: 2.5em;
-    height: 2.5em;
-    border: 0;
-    border-radius: 50%;
-    background-color: #70232F;
-    color: #F9F5F3;
-    font: inherit;
-    font-size: 1.25rem;
-    cursor: pointer;
+    font-family: inherit;
+    pointer-events: auto;
 }
+
+
+/* OCULTAR CONTADOR */
 
 .contador-testimonios {
-    min-width: 3.5em;
+    position: absolute;
+    width: 1px;
+    height: 1px;
     margin: 0;
-    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
+
+/* ANIMACIÓN DEL CARRUSEL */
+
 @keyframes aparecer-testimonio {
-    from { opacity: 0; transform: translateY(0.5em); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(0.5em);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -387,7 +539,6 @@ header h1 a {
         animation: none;
     }
 }
-
 
 /* ____________________________________________________________ */
 
@@ -447,7 +598,8 @@ footer p {
     margin: 1.666667em 0 3.333333em;
 }
 
-.footer-enlaces a {
+.footer-enlaces a,
+.footer-informacion a {
     color: #F9F5F3;
     text-decoration: none;
 }
@@ -862,10 +1014,18 @@ nav.navegacion a.boton-flecha {
 
 /* ____________________________________________________________ */
 
-/* INICIAR SESIÓN */
+/* INICIAR SESIÓN + CREAR CUENTA */
 
 .pagina-inicio-sesion {
     margin: 0 1.5em;
+}
+
+.pagina-inicio-sesion .pantalla-completa {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 7em 1.5em 2em;
+    box-sizing: border-box;
 }
 
 
@@ -881,15 +1041,16 @@ nav.navegacion a.boton-flecha {
 .contenido-inicio-sesion h2 {
     font-size: 3rem;
     font-weight: 600;
-    margin: 1.333333em 0 1.666667em;
+    margin: 1.33em 0 1.67em;
 }
 
 
-/* FORMULARIO */
+/* FORMULARIOS */
 
 .formulario-inicio-sesion {
     display: flex;
     flex-direction: column;
+    flex: 1 0 auto;
     gap: 1em;
     width: 100%;
     max-width: 28em;
@@ -902,9 +1063,22 @@ nav.navegacion a.boton-flecha {
     margin-bottom: -0.75em;
 }
 
+.formulario-inicio-sesion .etiqueta-oculta {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    margin: 0;
+}
+
+
+/* CAMPOS DE ESCRITURA */
+
 .formulario-inicio-sesion input {
     width: 100%;
-    padding: 0.818182em 0.909091em;
+    padding: 0.8em 0.9em;
     background-color: #F4E7E7;
     border: none;
     border-radius: 50px;
@@ -913,67 +1087,51 @@ nav.navegacion a.boton-flecha {
     font-size: 1.1rem;
     font-weight: 300;
     color: #1F0705;
-    outline: none;
 }
 
 .formulario-inicio-sesion input::placeholder {
     color: #1F0705;
+    opacity: 1;
 }
+
+
+/* TEXTOS BAJO LOS CAMPOS */
 
 .formulario-inicio-sesion p {
-    text-align: right;
+    text-align: center;
     font-size: 0.95rem;
     font-weight: 300;
-    margin: 0.526316em 0 0;
-}
-
-
-/* BOTÓN INICIAR SESIÓN */
-
-#iniciar-sesion {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
-    width: 82%;
-    max-width: 24rem;
-    margin: 0 auto;
-    padding: 0.6em;
-    border: none;
-    border-radius: 40px;
-    background-color: #70232F;
-    color: #F9F5F3;
-    font-family: inherit;
-    font-size: 1.2rem;
-    font-weight: 500;
-    cursor: pointer;
-    flex-shrink: 0;
-    box-sizing: border-box;
-}
-
-.estado-inicio-sesion {
-    min-height: 1.5em;
     margin: 0;
-    font-size: 0.95rem;
 }
 
-.estado-inicio-sesion[data-estado="error"] {
-    color: #70232F;
+/* CONTENEDOR INFERIOR */
+
+.formulario-inicio-sesion .acciones-inicio-sesion {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin-top: auto;
+    padding-top: 2em;
 }
 
-.estado-inicio-sesion[data-estado="exito"] {
-    color: #43501A;
-}
+
+/* ENLACES DE CUENTA */
 
 .enlace-cuenta {
-    margin: 1.25em auto;
+    text-align: center;
     font-size: 0.95rem;
+    margin: 1.25em auto;
+}
+
+.formulario-inicio-sesion .enlace-cuenta {
+    margin: 0;
 }
 
 .enlace-cuenta a,
 .enlace-cuenta-accion {
     color: #70232F;
-    font-weight: 500;
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .enlace-cuenta-accion {
@@ -985,10 +1143,49 @@ nav.navegacion a.boton-flecha {
     display: none;
 }
 
-.nota-cuenta-demo {
-    margin: 1.5em auto 0.5em;
-    font-size: 0.85rem;
-    font-weight: 300;
+
+/* BOTONES INICIAR SESIÓN Y CREAR CUENTA */
+
+#iniciar-sesion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 82%;
+    max-width: 24em;
+    margin: 0 auto;
+    padding: 0.6em;
+    border: none;
+    border-radius: 40px;
+    background-color: #70232F;
+    color: #F9F5F3;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+
+/* ESTADO DEL FORMULARIO */
+
+.estado-inicio-sesion {
+    font-size: 0.95rem;
+    text-align: center;
+    margin: 0;
+}
+
+.estado-inicio-sesion:empty {
+    display: none;
+}
+
+.estado-inicio-sesion[data-estado="error"] {
+    color: #70232F;
+}
+
+.estado-inicio-sesion[data-estado="exito"] {
+    color: #43501A;
 }
 
 
@@ -1003,6 +1200,7 @@ nav.navegacion a.boton-flecha {
 .pagina-explora main {
     padding: 6.5em 0 6em;
 }
+
 
 /* CONTROLES DE BÚSQUEDA */
 
@@ -1332,6 +1530,7 @@ a.tarjeta-persona {
     display: flex;
 }
 
+
 /* BOTONES DE FILTROS */
 
 .boton-filtros,
@@ -1390,6 +1589,7 @@ a.tarjeta-persona {
     display: flex;
 }
 
+
 /* ____________________________________________________________ */
 
 /* EXPLORA: PERFIL */
@@ -1412,6 +1612,7 @@ a.tarjeta-persona {
     flex-direction: column;
     gap: 15px;
 }
+
 
 /* BOTÓN ATRÁS */
 
@@ -1477,6 +1678,7 @@ nav.navegacion-explora-perfil .boton-flecha {
     padding: 1.3em;
 }
 
+
 /* FOTOGRAFÍA-PERFIL */
 
 .foto-persona-perfil {
@@ -1504,6 +1706,7 @@ nav.navegacion-explora-perfil .boton-flecha {
     top: 1.15em;
     left: 1.3em;
 }
+
 
 /* INFORMACIÓN DEL PERFIL */
 
@@ -1574,6 +1777,7 @@ nav.navegacion-explora-perfil .boton-flecha {
     color: #43501A;
 }
 
+
 /* OFREZCO Y BUSCO */
 
 .pagina-perfil .intercambio-perfil {
@@ -1594,6 +1798,7 @@ nav.navegacion-explora-perfil .boton-flecha {
     margin: 0 0 15px;
 }
 
+
 /* BOTÓN CONTACTAR */
 
 .contenedor-contactar {
@@ -1610,6 +1815,19 @@ nav.navegacion-explora-perfil .boton-flecha {
     padding-top: 5em;
 }
 
+
+/* TARJETAS DE LOS ANUNCIOS */
+
+.pagina-tablero .tarjeta-persona h4 {
+    height: 2.4em;
+    line-height: 1.2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+
+/* TARJETA PARA AÑADIR ANUNCIOS */
+
 .tablero-tarjeta-persona {
     background-color: #F5E9E7;
     border-radius: 19px;
@@ -1617,12 +1835,22 @@ nav.navegacion-explora-perfil .boton-flecha {
     width: 48%;
     box-sizing: border-box;
     box-shadow: 0 2px 4px #0000004D;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    position: relative;
 }
 
-.añadir-perfil{
+.tablero-tarjeta-persona::before {
+    content: "";
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    font-size: 1rem;
+    margin-bottom: 3.9em;
+}
+
+
+/* BOTÓN AÑADIR */
+
+.añadir-perfil {
     width: 1.2em;
     height: 1.2em;
     display: flex;
@@ -1636,6 +1864,10 @@ nav.navegacion-explora-perfil .boton-flecha {
     box-shadow: 0 2px 4px #0000004D;
     line-height: 1;
     padding-top: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 /* ____________________________________________________________ */
@@ -1652,6 +1884,9 @@ nav.navegacion-explora-perfil .boton-flecha {
     flex-shrink: 0;
 }
 
+
+/* TÍTULO DEL ANUNCIO */
+
 .titulo-anuncio {
     background-color: transparent;
     border: none;
@@ -1659,7 +1894,7 @@ nav.navegacion-explora-perfil .boton-flecha {
     font-family: inherit;
     font-size: 1.3rem;
     font-weight: 600;
-    padding: 0.75em;
+    padding: 1em 0.77em;
     width: 100%;
     box-sizing: border-box;
 }
@@ -1669,50 +1904,110 @@ nav.navegacion-explora-perfil .boton-flecha {
     opacity: 1;
 }
 
+
+/* CONTENEDOR PRINCIPAL */
+
 #publicar-anuncio {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: left;
+}
+
+#publicar-anuncio .contenido-anuncio {
     background-color: #9BB039;
     border-radius: 27px;
-    padding: 1em 0.5em;
+    padding: 0.5em;
     display: flex;
     flex-direction: column;
     flex: 1;
     gap: 0.6em;
-    text-align: left;
+    box-sizing: border-box;
 }
 
 .campo-anuncio {
     display: flex;
     flex-direction: column;
-    gap: 0.35em;
+    gap: 0.6em;
 }
 
+
+/* TÍTULOS DE LOS APARTADOS */
+
 #publicar-anuncio h4 {
-    padding: 0;
-    margin: 0.5em 0.5em 0.2em;
+    padding: 0.5em 0 0 0.5em;
+    margin: 0.10em 0 0;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #F9F5F3;
 }
+
+
+/* DATOS PERSONALES */
 
 .campo-dato {
     display: flex;
     flex-direction: column;
-    gap: 0.35em;
-    padding: 0.4em 0.5em;
-    color: #1F0705;
+    padding: 0;
+    margin: 0;
+    width: 100%;
 }
 
+
+/* ETIQUETAS SIN TEXTO VISIBLE */
+
+.campo-dato .texto-campo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+/* CAMPOS DE TEXTO Y DESPLEGABLES */
+
 #publicar-anuncio .campo-dato input,
-#publicar-anuncio .campo-dato textarea {
+#publicar-anuncio .campo-dato textarea,
+#publicar-anuncio .campo-dato select,
+#publicar-anuncio .desplegable-categorias {
     width: 100%;
     box-sizing: border-box;
     padding: 0.75em;
+    margin: 0;
     border: none;
     border-radius: 19px;
     background-color: #F9F5F3;
     color: #1F0705;
-    font: inherit;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 200;
+    text-align: left;
+}
+
+#publicar-anuncio .campo-dato input::placeholder,
+#publicar-anuncio .campo-dato textarea::placeholder {
+    color: #1F0705;
+    opacity: 1;
 }
 
 #publicar-anuncio .campo-dato textarea {
     resize: vertical;
+    min-height: 5em;
+}
+
+
+/* DESPLEGABLE DE UBICACIÓN */
+
+.campo-ubicacion {
+    position: relative;
+}
+
+#publicar-anuncio .campo-ubicacion select {
+    appearance: none;
+    padding-right: 2em;
+    cursor: pointer;
 }
 
 
@@ -1763,10 +2058,17 @@ nav.navegacion-explora-perfil .boton-flecha {
     box-shadow: 0 2px 4px #0000004D;
 }
 
+
+/* PREVISUALIZACIÓN DE FOTOGRAFÍAS */
+
 .previsualizacion-fotos {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5em;
+}
+
+.previsualizacion-fotos:empty {
+    display: none;
 }
 
 .previsualizacion-fotos img {
@@ -1776,19 +2078,46 @@ nav.navegacion-explora-perfil .boton-flecha {
     object-fit: cover;
 }
 
+
 /* DESPLEGABLES DE OFREZCO Y BUSCO */
 
 #publicar-anuncio .desplegable-categorias {
     position: static;
-    width: 100%;
-    padding: 0.75em;
-    border: none;
-    border-radius: 19px;
-    color: #1F0705;
-    font-family: inherit;
-    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     cursor: pointer;
 }
+
+
+/* FLECHAS DE LOS DESPLEGABLES */
+
+#publicar-anuncio .desplegable-categorias::after,
+#publicar-anuncio .campo-ubicacion::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    border-right: 2px solid #70232F;
+    border-bottom: 2px solid #70232F;
+    transform: translateY(-2px) rotate(45deg);
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+#publicar-anuncio .desplegable-categorias::after {
+    margin-right: 2px;
+}
+
+#publicar-anuncio .campo-ubicacion::after {
+    position: absolute;
+    right: 0.875em;
+    top: 50%;
+    transform: translateY(-75%) rotate(45deg);
+}
+
+
+/* POSICIÓN DE LOS DESPLEGABLES */
 
 #boton-ofrezco {
     anchor-name: --ofrezco;
@@ -1814,10 +2143,13 @@ nav.navegacion-explora-perfil .boton-flecha {
     margin: 0;
     width: anchor-size(width);
     max-height: min(12em, 100%);
+    box-sizing: border-box;
     background-color: #F9F5F3;
     color: #1F0705;
     border: none;
     border-radius: 19px;
+    font-size: 1rem;
+    font-weight: 200;
     box-shadow: 0 2px 6px #0000004D;
     overflow-y: auto;
 }
@@ -1825,6 +2157,7 @@ nav.navegacion-explora-perfil .boton-flecha {
 #publicar-anuncio .opciones-categorias:popover-open {
     display: flex;
 }
+
 
 /* ALOJAMIENTO */
 
@@ -1847,7 +2180,14 @@ nav.navegacion-explora-perfil .boton-flecha {
 }
 
 
-/* BOTÓN SUBIR */
+/* ESTADO DEL ANUNCIO */
+
+#estado-publicar-anuncio:empty {
+    display: none;
+}
+
+
+/* BOTÓN PUBLICAR ANUNCIO */
 
 .contenedor-subir {
     display: flex;
@@ -1857,11 +2197,9 @@ nav.navegacion-explora-perfil .boton-flecha {
 
 .contenedor-subir .buscar-filtros {
     padding: 0.45em 0.9em;
-}
-
-.contenedor-subir button.buscar-filtros {
     font-family: inherit;
 }
+
 
 /* ____________________________________________________________ */
 
@@ -1871,6 +2209,7 @@ nav.navegacion-explora-perfil .boton-flecha {
     padding: 7em 0 2em;
 }
 
+
 /* TEXTO PRINCIPAL */
 
 .pagina-acceso .contenido-inicio-sesion h2 {
@@ -1879,6 +2218,7 @@ nav.navegacion-explora-perfil .boton-flecha {
     line-height: 1;
     margin: 1em 0;
 }
+
 
 /* CONTENEDOR DE BOTONES */
 
@@ -1890,6 +2230,7 @@ nav.navegacion-explora-perfil .boton-flecha {
     max-width: 24em;
     margin: 0 auto;
 }
+
 
 /* BOTONES */
 
@@ -1907,6 +2248,7 @@ nav.navegacion-explora-perfil .boton-flecha {
     width: 100%;
     box-sizing: border-box;
 }
+
 
 /* ____________________________________________________________ */
 
@@ -2043,6 +2385,7 @@ a.mensaje {
     box-sizing: border-box;
     flex-shrink: 0;
 }
+
 
 /* ____________________________________________________________ */
 
@@ -2206,6 +2549,7 @@ a.mensaje {
     left: 1em;
 }
 
+
 /* BARRA PARA ESCRIBIR MENSAJES */
 
 .escribir-mensaje {
@@ -2257,4 +2601,367 @@ a.mensaje {
     align-items: center;
     justify-content: center;
     cursor: pointer;
+}
+
+/* ____________________________________________________________ */
+
+/* INFO PERFIL MAYOR */
+
+.pagina-info-perfil {
+    margin: 0 1.5em;
+}
+
+.pagina-info-perfil main {
+    padding: 6.5em 0.5em 3em;
+    max-width: 34em;
+    margin: 0 auto;
+    text-align: left;
+}
+
+
+/* CABECERA DEL PERFIL */
+
+.cabecera-info-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75em;
+    margin-bottom: 2em;
+}
+
+.cabecera-info-perfil img {
+    width: 7em;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.nombre-info-perfil {
+    justify-content: center;
+    max-width: 100%;
+}
+
+.nombre-info-perfil::before {
+    content: "";
+    width: 10px;
+    flex-shrink: 0;
+}
+
+.nombre-info-perfil input {
+    field-sizing: content;
+    min-width: 2em;
+    max-width: 100%;
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+
+/* ALINEACIÓN DE TEXTOS Y LÁPICES */
+
+.nombre-info-perfil,
+.dato-perfil,
+.habilidades-info-perfil h4 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75em;
+}
+
+
+/* DATOS PERSONALES */
+
+.datos-info-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85em;
+}
+
+.dato-perfil > label:first-child,
+.habilidades-info-perfil h4,
+.presentacion-info-perfil label {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+
+/* CAMPOS EDITABLES */
+
+.nombre-info-perfil input,
+.dato-perfil input,
+.dato-perfil select {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #1F0705;
+    font-family: inherit;
+}
+
+.dato-perfil input,
+.dato-perfil select {
+    field-sizing: content;
+    width: auto;
+    min-width: 0;
+    font-size: 1rem;
+    font-weight: 200;
+}
+
+.dato-perfil input {
+    appearance: textfield;
+}
+
+.dato-perfil input::-webkit-inner-spin-button,
+.dato-perfil input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.dato-perfil select {
+    appearance: none;
+    cursor: pointer;
+}
+
+
+/* LÁPICES DE EDICIÓN */
+
+.editar-perfil {
+    display: inline-block;
+    position: relative;
+    width: 10px;
+    height: 4px;
+    border: 1px solid #1F0705;
+    border-radius: 1px;
+    transform: translateY(-4px) scaleX(-1) rotate(45deg);
+    box-sizing: border-box;
+    flex-shrink: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.editar-perfil::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: -1px;
+    border-left: 3px solid #1F0705;
+    border-top: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+}
+
+
+/* HABILIDADES */
+
+.habilidades-info-perfil h4 {
+    margin: 0 0 0.5em;
+}
+
+.lista-habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+}
+
+
+/* ETIQUETAS */
+
+.etiqueta-habilidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: #1F0705;
+    border: 1px solid #1F0705;
+    border-radius: 50px;
+    padding: 0.2em 0.75em;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 200;
+    line-height: 1.15;
+    text-align: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.etiqueta-habilidad.seleccionada {
+    background-color: #F4E7E7;
+    border-color: #70232F;
+}
+
+
+/* BOTÓN AÑADIR HABILIDAD */
+
+#nueva-habilidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #1F0705;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #1F0705;
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+
+/* EDITAR Y ELIMINAR HABILIDADES */
+
+.acciones-habilidad {
+    display: flex;
+    gap: 0.5em;
+    margin-top: 0.75em;
+}
+
+.acciones-habilidad button {
+    background-color: #F4E7E7;
+    color: #70232F;
+    border: none;
+    border-radius: 50px;
+    padding: 0.4em 0.9em;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+
+/* ESCRIBIR HABILIDAD */
+
+.escribir-habilidad {
+    margin-top: 0.75em;
+}
+
+.escribir-habilidad input {
+    width: 100%;
+    padding: 0.75em;
+    background-color: #F4E7E7;
+    border: none;
+    border-radius: 19px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 200;
+    color: #1F0705;
+}
+
+.escribir-habilidad input::placeholder {
+    color: #1F0705;
+    opacity: 1;
+}
+
+.acciones-habilidad[hidden],
+.escribir-habilidad[hidden] {
+    display: none;
+}
+
+
+/* PRESENTACIÓN */
+
+.presentacion-info-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin-top: 1.2em;
+}
+
+.presentacion-info-perfil textarea {
+    width: 100%;
+    min-height: 11em;
+    padding: 1.2em;
+    background-color: #F4E7E7;
+    border: none;
+    border-radius: 23px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 200;
+    line-height: 1.45;
+    color: #1F0705;
+    resize: none;
+}
+
+
+/* BOTÓN ACTUALIZAR */
+
+.actualizar-info-perfil {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 0.75em;
+}
+
+/* ____________________________________________________________ */
+
+/* INFORMACIÓN Y AYUDA */
+
+.pagina-informacion main {
+    max-width: 40em;
+    margin: 0 auto;
+    padding: 6.5em 0 3em;
+    text-align: left;
+}
+
+.pagina-informacion h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0 0 1em;
+}
+
+.enlaces-informacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-bottom: 2em;
+}
+
+.enlaces-informacion a {
+    background-color: #F4E7E7;
+    color: #70232F;
+    border-radius: 50px;
+    padding: 0.5em 1em;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.apartado-informacion {
+    background-color: #F4E7E7;
+    border-radius: 23px;
+    padding: 1.3em;
+    margin-bottom: 1.2em;
+    scroll-margin-top: 6.5em;
+}
+
+.apartado-informacion h3 {
+    color: #43501A;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 0.7em;
+}
+
+.apartado-informacion p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+    margin: 0 0 0.8em;
+}
+
+.apartado-informacion p:last-child {
+    margin-bottom: 0;
+}
+
+.apartado-informacion a {
+    color: #70232F;
+    font-weight: 500;
+}
+
+.volver-informacion {
+    display: inline-block;
 }

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -14,24 +15,35 @@
 <body class="pagina-inicio-sesion">
 
     <div id="header">
+
         <header>
+
             <h1><a href="index.html">Doy Dar</a></h1>
-            <img id="perfil_usuario"
-                 src="imagenes/inicio/perfil_usuario.avif"
-                 alt="Perfil del usuario">
+
+            <a href="inicio-registro.html">
+                <img id="perfil_usuario"
+                     src="imagenes/icono/mayor/icono_perfil_mayor_miquel.avif"
+                     alt="Acceso a tu cuenta">
+            </a>
+
         </header>
+
     </div>
 
     <main class="pantalla-completa">
+
         <section class="contenido-inicio-sesion">
+
             <h2>Crea tu <span class="palabra-destacada">cuenta</span></h2>
 
             <form class="formulario-inicio-sesion" id="formulario-crear-cuenta">
-                <label for="nuevo-usuario">Usuario</label>
+
+                <label for="nuevo-usuario" class="etiqueta-oculta">Usuario</label>
+
                 <input id="nuevo-usuario"
                        name="usuario"
                        type="text"
-                       placeholder="Elige un usuario"
+                       placeholder="Usuario"
                        autocomplete="username"
                        minlength="3"
                        maxlength="24"
@@ -39,34 +51,53 @@
                        title="Usa de 3 a 24 letras, números, puntos, guiones o guiones bajos"
                        required>
 
-                <label for="nueva-contrasena">Contraseña</label>
+                <label for="nueva-contrasena" class="etiqueta-oculta">Contraseña</label>
+
                 <input id="nueva-contrasena"
                        name="contrasena"
                        type="password"
-                       placeholder="Mínimo 8 caracteres"
+                       placeholder="Contraseña (mínimo 8 caracteres)"
                        autocomplete="new-password"
                        minlength="8"
                        required>
 
-                <label for="confirmar-contrasena">Repite la contraseña</label>
+                <label for="confirmar-contrasena" class="etiqueta-oculta">Repite la contraseña</label>
+
                 <input id="confirmar-contrasena"
                        name="confirmar-contrasena"
                        type="password"
-                       placeholder="Confirma tu contraseña"
+                       placeholder="Repite la contraseña"
                        autocomplete="new-password"
                        minlength="8"
                        required>
 
-                <button type="submit" id="iniciar-sesion">Crear cuenta</button>
-                <p class="estado-inicio-sesion" id="estado-crear-cuenta" role="status" aria-live="polite"></p>
-                <a class="enlace-cuenta enlace-cuenta-accion" id="enlace-inicio-sesion" href="iniciar-sesion.html" hidden>Ir a iniciar sesión</a>
+                <p class="estado-inicio-sesion"
+                   id="estado-crear-cuenta"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <a class="enlace-cuenta enlace-cuenta-accion"
+                   id="enlace-inicio-sesion"
+                   href="iniciar-sesion.html" hidden>Ir a iniciar sesión</a>
+
+                <div class="acciones-inicio-sesion">
+
+                    <p class="enlace-cuenta">
+                        ¿Ya tienes cuenta? <a href="iniciar-sesion.html">Inicia sesión</a>
+                    </p>
+
+                    <button type="submit" id="iniciar-sesion">Crear cuenta</button>
+
+                </div>
+
             </form>
 
-            <p class="nota-cuenta-demo">¡¡Apúntate la contraseña si crees que se te puede olvidar!!</p>
-            <p class="enlace-cuenta">¿Ya tienes cuenta? <a href="iniciar-sesion.html">Inicia sesión</a></p>
         </section>
+
     </main>
 
     <script src="app.js" defer></script>
+
 </body>
+
 </html>

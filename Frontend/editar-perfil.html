@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoyDar | Mi perfil</title>
+    <meta name="description" content="Consulta y actualiza tu perfil en DoyDar">
+    <link rel="stylesheet" href="normalize.css">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://use.typekit.net/lgz1piq.css">
+</head>
+
+<body class="pagina-info-perfil">
+
+    <div id="header">
+
+        <header>
+
+            <h1><a href="index.html">Doy Dar</a></h1>
+
+            <img id="perfil_usuario" src="imagenes/icono/mayor/icono_perfil_mayor_miquel.avif" alt="Miquel">
+
+        </header>
+
+    </div>
+
+    <main>
+
+        <section class="cabecera-info-perfil">
+
+            <img src="imagenes/perfil/mayor/perfil_mayor_miquel.avif" alt="Miquel">
+
+            <div class="nombre-info-perfil">
+
+                <input type="text" id="nombre-perfil" value="Miquel" size="6" title="Nombre">
+
+                <label for="nombre-perfil" class="editar-perfil" title="Editar nombre"></label>
+
+            </div>
+
+        </section>
+
+        <section class="datos-info-perfil">
+
+            <div class="dato-perfil">
+
+                <label for="edad-perfil">Edad</label>
+
+                <input type="number" id="edad-perfil" value="78" min="1" max="120">
+
+                <label for="edad-perfil" class="editar-perfil" title="Editar edad"></label>
+
+            </div>
+
+            <div class="dato-perfil">
+
+                <label for="genero-perfil">Género</label>
+
+                <select id="genero-perfil">
+
+                    <option selected>hombre</option>
+                    <option>mujer</option>
+
+                </select>
+
+                <label for="genero-perfil" class="editar-perfil" title="Editar género"></label>
+
+            </div>
+
+            <div class="habilidades-info-perfil">
+
+                <h4>Habilidades <span class="editar-perfil"></span></h4>
+
+                <div class="lista-habilidades">
+
+                    <button type="button" class="etiqueta-habilidad">Escucha</button>
+                    <button type="button" class="etiqueta-habilidad">Jardinería</button>
+                    <button type="button" class="etiqueta-habilidad">Afecto</button>
+                    <button type="button" class="etiqueta-habilidad">Calma</button>
+                    <button type="button" class="etiqueta-habilidad">Tolerancia</button>
+
+                    <button type="button" id="nueva-habilidad" title="Añadir habilidad">+</button>
+
+                </div>
+
+                <div class="acciones-habilidad" hidden>
+
+                    <button type="button" id="editar-habilidad">Editar</button>
+
+                    <button type="button" id="eliminar-habilidad">Eliminar</button>
+
+                </div>
+
+                <div class="escribir-habilidad" hidden>
+
+                    <input type="text" id="texto-habilidad" placeholder="Escribe una habilidad" title="Escribe una habilidad" maxlength="40">
+
+                </div>
+
+            </div>
+
+            <div class="presentacion-info-perfil">
+
+                <label for="presentacion-perfil">Preséntate</label>
+
+                <textarea id="presentacion-perfil">Hola, soy Miquel. Llevo toda la vida en el barrio y me encanta cuidar del patio, leer el periódico al sol y cocinar platos de siempre. Busco a alguien con quien compartir casa y buenos momentos de conversación y calma.</textarea>
+
+            </div>
+
+            <div class="actualizar-info-perfil">
+
+                <button type="button" class="buscar-filtros">Actualiza</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="perfil.js" defer></script>
+
+</body>
+
+</html>
